@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yash | Developer Portfolio</title>
+    <!-- Link the CSS file -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Font Integration (for premium feel) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Custom Cursor Element (handled by JS/CSS) -->
+    <div class="cursor-follower"></div>
+
+    <!-- 1. Navigation Bar -->
+    <header id="navbar">
+        <div class="container nav-content">
+            <a href="#hero" class="logo">Yash<span class="accent"></span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#about" class="smooth-scroll">About</a></li>
+                    <li><a href="#skills" class="smooth-scroll">Skills</a></li>
+                    <li><a href="#projects" class="smooth-scroll">Projects</a></li>
+                    <li><a href="#contact" class="smooth-scroll">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section id="hero" class="full-height section-padding">
+        <div class="container hero-content">
+            <h1>Yash</h1>
+            <h2>I design and build clean, functional digital experiences.</h2>
+            
+            <div class="typing-wrapper">
+                <h3 id="tagline-typed" class="typed-text"></h3>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="btn primary-btn smooth-scroll">View Projects</a>
+                <a href="#contact" class="btn secondary-btn smooth-scroll">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. About Section -->
+    <section id="about" class="section-padding dark-bg">
+        <div class="container about-grid fade-in">
+            <h2 class="section-title">About Me</h2>
+            <p class="intro-text max-w-xl mb-6">A self-driven developer focused on building practical and visually clean projects. I quickly developed strong fundamentals in both development and creative workflows.</p>
+            <div class="about-content max-w-3xl text-lg">
+                <p>I started my journey around 6 months ago, but my focus has allowed me to build a solid foundation across multiple domains. My passion lies not just in making things functional, but in ensuring they are meticulously structured and polished from end-to-end.</p>
+                <p class="mt-4">Currently, I specialize in robust backend logic using Java for Minecraft plugin development (Paper/Spigot), while continuously refining my skills in front-end technologies like advanced HTML/CSS and Vanilla JavaScript to create beautiful user interfaces.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Skills Section -->
+    <section id="skills" class="section-padding">
+        <div class="container">
+            <h2 class="section-title text-center mb-16 fade-in">Skills & Expertise</h2>
+            <div class="skill-grid grid-3-col">
+
+                <!-- Development Card -->
+                <div class="skill-card animated-card fade-in delay-1">
+                    <h3>💻 Development</h3>
+                    <ul class="skill-list">
+                        <li>HTML/CSS: <span data-level="Advanced"></span></li>
+                        <li>JavaScript: <span data-level="Intermediate"></span></li>
+                        <li>Python / Java: <span data-level="Intermediate"></span></li>
+                    </ul>
+                </div>
+
+                <!-- Minecraft Card -->
+                <div class="skill-card animated-card fade-in delay-2">
+                    <h3>⛏️ Minecraft Tech</h3>
+                    <ul class="skill-list">
+                        <li>Plugin Development (Paper/Spigot): <span data-level="Strong"></span></li>
+                        <li>Texture Packs: <span data-level="Intermediate"></span></li>
+                    </ul>
+                </div>
+
+                 <!-- Creative Card -->
+                <div class="skill-card animated-card fade-in delay-3">
+                    <h3>🎨 Creative Workflow</h3>
+                    <ul class="skill-list">
+                        <li>Thumbnail Design: <span data-level="Basic"></span></li>
+                        <li>Video Editing: <span data-level="Basic"></span></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 5. Projects Section (Focus Area) -->
+    <section id="projects" class="section-padding dark-bg">
+        <div class="container">
+            <h2 class="section-title text-center mb-16 fade-in">Featured Projects</h2>
+            <p class="subtitle text-center max-w-xl mb-10 fade-in delay-1">Building real-world tools and systems. Check out my passion for server mechanics.</p>
+
+            <!-- Project Grid Container -->
+            <div class="project-grid grid-2-col project-container" id="project-cards-wrapper">
+
+                <!-- Project 1: Arka Manhunt Plugin -->
+                <div class="card animated-card hover-effect fade-in delay-0" data-animation-delay="0">
+                    <h3>Arka Manhunt Plugin</h3>
+                    <p class="description">Custom Minecraft plugin inspired by Manhunt gameplay, featuring intricate tracking mechanics and real-time gameplay interaction for unique server experiences.</p>
+                    <div class="tech-stack">Java, Paper API</div>
+                    <a href="http://modrinth.com/plugin/arka-manhunt" target="_blank" class="btn project-link">View Project →</a>
+                </div>
+
+                <!-- Project 2: Arka Announce Plugin -->
+                <div class="card animated-card hover-effect fade-in delay-1" data-animation-delay="100ms">
+                    <h3>Arka Announce Plugin</h3>
+                    <p class="description">An automated, highly reliable announcement system for Minecraft servers. Efficiently handles scheduled messages and robust server communication.</p>
+                    <div class="tech-stack">Java, Paper API</div>
+                    <a href="http://modrinth.com/plugin/arka-announce" target="_blank" class="btn project-link">View Project →</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 6. Contact Section -->
+    <section id="contact" class="section-padding fade-in">
+        <div class="container contact-content">
+            <h2 class="section-title text-center mb-10">Get In Touch</h2>
+            <p class="text-center max-w-xl mb-12 text-lg">I am currently open to collaborations and roles that require a blend of technical development prowess and clean user experience design. Let's connect!</p>
+
+            <div class="contact-details grid-3-col contact-grid">
+                
+                <!-- Email Contact -->
+                <div class="detail-card hover-effect animated-card fade-in delay-1">
+                    <h3>✉️ Email</h3>
+                    <a href="mailto:hey.yash.me@gmail.com" class="contact-link">hey.yash.me@gmail.com</a>
+                </div>
+
+                 <!-- GitHub Contact -->
+                <div class="detail-card hover-effect animated-card fade-in delay-2">
+                    <h3>🐙 GitHub</h3>
+                    <a href="https://github.com/yashasbuilds" target="_blank" class="contact-link">github.com/yashasbuilds</a>
+                </div>
+
+                <!-- Discord Contact -->
+                <div class="detail-card hover-effect animated-card fade-in delay-3">
+                    <h3>💬 Discord</h3>
+                    <a href="https://discord.com/app" target="_blank" class="contact-link discord-link">yashbuilds</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center py-6 copyright">
+            &copy; 2024 Yash. All rights reserved. Built with Vanilla Stack.
+        </div>
+    </footer>
+
+
+    <!-- JavaScript File Inclusion (Must be at the end for performance) -->
+    <script src="script.js"></script>
+</body>
+</html>
