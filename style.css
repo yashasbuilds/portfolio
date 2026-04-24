@@ -1,0 +1,501 @@
+/* ---------------------------- */
+/* 1. GLOBAL STYLES & RESET     */
+/* ---------------------------- */
+:root {
+    --color-primary: #9f7aea; /* Subtle Purple Accent */
+    --color-secondary: #4d86ff; /* Blue Accent */
+    --color-background-dark: #0a121c; /* Deep Navy/Black Base */
+    --color-surface: #15233b; /* Slightly lighter card surface */
+    --color-text-light: #e9edf1; /* Near white text */
+    --color-text-muted: #aaa;
+    --padding-section: 80px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* Set up the scroll progress bar base */
+    overflow-x: hidden; /* Prevents horizontal scrolling issues from animations */
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-background-dark);
+    color: var(--color-text-light);
+    line-height: 1.6;
+    /* Minimal background effect */
+    background-image: radial-gradient(at top left, rgba(77, 134, 255, 0.05) 0%, transparent 50%),
+      radial-gradient(at bottom right, rgba(159, 122, 234, 0.05) 0%, transparent 50%);
+}
+
+/* Utility Classes */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-padding {
+    padding: var(--padding-section) 0;
+}
+
+.dark-bg {
+    background-color: #060e15; /* Slightly darker for contrast */
+}
+
+/* Typography & Headings */
+h1, h2, h3 {
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+}
+
+.section-title {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    text-align: center;
+    color: var(--color-text-light);
+    margin-bottom: 0.5rem;
+}
+
+.mb-16 { margin-bottom: 4rem; }
+.mb-12 { margin-bottom: 3rem; }
+.mb-10 { margin-bottom: 2.5rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+
+/* Text Formatting */
+p {
+    margin-bottom: 1em;
+}
+
+.max-w-xl { max-width: 800px; }
+.max-w-3xl { max-width: 960px; }
+.text-center { text-align: center; }
+.text-lg { font-size: 1.25rem; }
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.primary-btn {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    border: none;
+    margin-right: 15px;
+}
+.primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(159, 122, 234, 0.5); /* Purple glow */
+    background-color: #a697f7;
+}
+
+.secondary-btn {
+    background-color: transparent;
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+}
+.secondary-btn:hover {
+    background-color: rgba(159, 122, 234, 0.1);
+}
+
+/* ---------------------------- */
+/* 2. NAVBAR & HEADER         */
+/* ---------------------------- */
+
+#navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 0;
+    z-index: 1000; /* Above everything else */
+    transition: all 0.3s ease;
+    background-color: rgba(10, 18, 28, 0); /* Start transparent */
+    backdrop-filter: blur(10px); /* Blur effect on scroll */
+}
+
+#navbar.scrolled {
+    background-color: var(--color-background-dark);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--color-text-light);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.accent {
+    color: var(--color-primary);
+}
+
+/* Navigation Links */
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav li a {
+    text-decoration: none;
+    color: var(--color-text-light);
+    margin-left: 30px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+nav li a:hover {
+    color: var(--color-primary);
+}
+
+/* Hero Specific Styling */
+#hero {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh; /* Full viewport height */
+}
+
+.hero-content h1 {
+    font-size: clamp(3rem, 8vw, 7rem);
+    margin-bottom: 0.5rem;
+    letter-spacing: -2px;
+}
+
+.hero-content h2 {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    color: var(--color-text-muted);
+    margin-bottom: 2rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Typing Animation Placeholder */
+#tagline-typed {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: var(--color-primary);
+    font-weight: 200; /* Lighter font weight for effect */
+}
+
+/* ---------------------------- */
+/* 3. SKILLS SECTION STYLING   */
+/* ---------------------------- */
+
+.skill-grid {
+    display: grid;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.grid-3-col {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.skill-card {
+    background-color: var(--color-surface);
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05); /* Subtle border */
+}
+
+.skill-card h3 {
+    font-size: 1.8rem;
+    color: var(--color-primary);
+    margin-bottom: 20px;
+}
+
+.skill-list {
+    list-style: none;
+}
+
+/* Visual Level Bar Styling */
+.skill-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 1rem;
+}
+
+.skill-list span {
+    flex-grow: 1;
+    height: 8px;
+    background: linear-gradient(to right, var(--color-primary), rgba(159, 122, 234, 0.4));
+    border-radius: 5px;
+    width: 0%; /* Controlled by JS */
+    transition: width 1s ease-out;
+}
+
+/* Level Text Color Mapping for Visual Consistency */
+[data-level="Advanced"] { color: var(--color-primary); font-weight: 700; }
+[data-level="Intermediate"] { color: var(--color-secondary); }
+[data-level="Basic"] { color: #888; }
+[data-level="Strong"] { color: gold; font-weight: 700;}
+
+
+/* ---------------------------- */
+/* 4. PROJECT SECTION STYLING  */
+/* ---------------------------- */
+
+.project-grid {
+    display: grid;
+    gap: 35px;
+}
+
+.grid-2-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* Project Card Styling */
+.card {
+    background-color: var(--color-surface);
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); /* Smooth, premium transition */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Subtle Hover Animation (Scale + Glow) */
+.card:hover {
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 0 15px 40px rgba(159, 122, 234, 0.2), 0 0 20px rgba(159, 122, 234, 0.1);
+    border-color: var(--color-primary);
+}
+
+.card h3 {
+    font-size: 2rem;
+    color: var(--color-text-light);
+    margin-bottom: 15px;
+}
+
+.description {
+    color: var(--color-text-muted);
+    margin-bottom: 20px;
+}
+
+.tech-stack {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--color-primary);
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+/* ---------------------------- */
+/* 5. CONTACT SECTION STYLING  */
+/* ---------------------------- */
+
+.contact-details {
+    display: grid;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.grid-3-col {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.detail-card {
+    background-color: var(--color-surface);
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover Effect for Contact Cards */
+.detail-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(159, 122, 234, 0.2);
+    border-color: var(--color-primary);
+}
+
+.detail-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-link {
+    text-decoration: none;
+    color: var(--color-primary);
+    font-weight: 600;
+    font-size: 1.2rem;
+    transition: color 0.2s ease;
+    display: block; /* Makes the link clickable over a larger area */
+}
+
+.contact-link:hover {
+    color: var(--color-secondary);
+}
+
+/* Discord Specific Styling (Optional Branding) */
+.discord-link {
+    font-size: 1.5rem !important; /* Make username stand out */
+    text-shadow: 0 0 5px rgba(77, 134, 255, 0.5);
+}
+
+
+/* ---------------------------- */
+/* 6. UTILITY & ACCENTS       */
+/* ---------------------------- */
+
+/* Scroll Progress Bar (Fixed Element) */
+#progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background-color: var(--color-primary);
+    z-index: 999;
+    width: 0%; /* Controlled by JS */
+}
+
+/* Footer Copyright */
+footer {
+    padding: 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Glassmorphism/Minimal Element (Used sparingly) */
+.glass-container {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+
+/* ---------------------------- */
+/* 7. ANIMATION & TRANSITIONS  */
+/* ---------------------------- */
+
+/* General Fade/Slide-In Animation (Used for sections) */
+.fade-in {
+    opacity: 0;
+    animation: fadeInAnimation 0.8s ease forwards;
+}
+
+/* Delay utility classes for staggering effects */
+.delay-1 { animation-delay: 0.2s !important; }
+.delay-2 { animation-delay: 0.4s !important; }
+.delay-3 { animation-delay: 0.6s !important; }
+
+/* Keyframe Animations */
+@keyframes fadeInAnimation {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom Cursor Styling (Desktop Only) */
+.cursor-follower {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 35px; /* Size of the large circle */
+    height: 35px;
+    background-color: rgba(159, 122, 234, 0.2); /* Purple transparent fill */
+    border-radius: 50%;
+    pointer-events: none; /* Critical: allows interaction with elements underneath */
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease-out, opacity 0.3s ease;
+    mix-blend-mode: alpha; /* Helps it blend with the background */
+}
+
+/* Hover effect on links/buttons for cursor follower to shrink (Handled in JS) */
+
+
+/* ================================== */
+/* RESPONSIVENESS - MOBILE FIRST     */
+/* ================================== */
+
+@media (max-width: 768px) {
+    
+    .section-padding {
+        padding: 50px 0;
+    }
+    
+    /* Navbar adjustments */
+    .nav-content {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 5%;
+    }
+
+    .logo {
+        margin-bottom: 10px;
+    }
+
+    nav ul {
+        justify-content: center; /* Center links on mobile */
+        padding-top: 10px;
+        flex-wrap: wrap;
+    }
+
+    nav li a {
+        margin: 5px 10px;
+        font-size: 0.9rem;
+    }
+
+
+    /* Hero adjustments */
+    .hero-buttons {
+        display: flex;
+        flex-direction: column; /* Stack buttons vertically */
+        gap: 15px;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+    .primary-btn { margin-right: 0; }
+
+
+    /* Skills Grid adjustments */
+    .grid-3-col {
+        grid-template-columns: 1fr; /* Single column stack on mobile */
+    }
+
+     /* Project Grid adjustments */
+    .project-grid {
+        gap: 25px;
+    }
+    
+    /* Contact Adjustments */
+    .contact-details {
+        padding: 0 15px;
+    }
+
+    .detail-card h3 {
+         font-size: 1.4rem;
+    }
+}
